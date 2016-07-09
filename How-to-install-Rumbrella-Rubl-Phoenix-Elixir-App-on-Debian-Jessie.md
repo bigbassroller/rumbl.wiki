@@ -1,8 +1,4 @@
-
-sudo pkill -9 -u `id -u rumbl`
-# =================================================================================
 # 1. Install packages
-# =================================================================================
 apt-get update
 
 apt-get install sudo
@@ -27,9 +23,7 @@ sudo apt-get install inotify-tools
 sudo apt-get install -y nodejs
 sudo apt-get install -y build-essential
 
-# =================================================================================
 # 2. Postgres setup
-# =================================================================================
 sudo apt-get install postgresql postgresql-client postgresql-doc
 sudo su - postgres
 createuser -dRSP rumbl --pwprompt
@@ -39,9 +33,7 @@ psql
 \q
 exit
 
-# =================================================================================
 # 3. 
-# =================================================================================
 sudo rm /etc/nginx/sites-available/rumbl && sudo rm /etc/nginx/sites-enabled/rumbl && sudo nano /etc/nginx/sites-available/rumbl
 
 sudo nano /etc/nginx/sites-available/rumbl
@@ -81,9 +73,8 @@ sudo ln -s /etc/nginx/sites-available/rumbl /etc/nginx/sites-enabled/rumbl
 
 sudo service nginx restart
 
-# =================================================================================
 # 4. Install App
-# =================================================================================
+
 sudo userdel rumbl 
 
 sudo rm -rf /home/rumbl
@@ -129,9 +120,9 @@ config :rumbl, Rumbl.Repo,
 
 npm install
 
-# =================================================================================
+
 # 5. Systemd setup
-# =================================================================================
+
 ls /etc/systemd/system/
 
 sudo rm /etc/systemd/system/rumbl.service && sudo nano /etc/systemd/system/rumbl.service
