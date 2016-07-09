@@ -57,7 +57,7 @@
 
 `exit`
 
-# 3. 
+# 3. NginX setup
 
 `sudo rm /etc/nginx/sites-available/rumbl && sudo rm /etc/nginx/sites-enabled/rumbl && sudo nano /etc/nginx/sites-available/rumbl`
 
