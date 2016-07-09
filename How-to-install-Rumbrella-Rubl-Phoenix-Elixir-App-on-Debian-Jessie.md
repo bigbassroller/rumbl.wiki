@@ -58,9 +58,10 @@
 `exit`
 
 # 3. 
-sudo rm /etc/nginx/sites-available/rumbl && sudo rm /etc/nginx/sites-enabled/rumbl && sudo nano /etc/nginx/sites-available/rumbl
 
-sudo nano /etc/nginx/sites-available/rumbl
+`sudo rm /etc/nginx/sites-available/rumbl && sudo rm /etc/nginx/sites-enabled/rumbl && sudo nano /etc/nginx/sites-available/rumbl`
+
+`sudo nano /etc/nginx/sites-available/rumbl`
 
 ```
 upstream rumbl {
@@ -93,47 +94,42 @@ server{
 }
 ```
 
+`sudo ln -s /etc/nginx/sites-available/rumbl /etc/nginx/sites-enabled/rumbl`
 
-sudo ln -s /etc/nginx/sites-available/rumbl /etc/nginx/sites-enabled/rumbl
-
-sudo service nginx restart
+`sudo service nginx restart`
 
 # 4. Install App
 
-sudo userdel rumbl 
+`sudo userdel rumbl `
 
-sudo rm -rf /home/rumbl
+`sudo rm -rf /home/rumbl`
 
-sudo adduser rumbl
+`sudo adduser rumbl`
 
-sudo passwd rumbl
+`sudo passwd rumbl`
 
-sudo su - rumbl
+`sudo su - rumbl`
 
-git clone -b exrm https://git@github.com/space-rocket/rumbrella.git rumbl
+`git clone -b exrm https://git@github.com/space-rocket/rumbrella.git rumbl`
 
-mkdir -p /home/rumbl/app
-cp rumbl/rel/rumbl/releases/0.0.1/rumbl.tar.gz /home/rumbl/app
+`mkdir -p /home/rumbl/app`
 
-sudo chown rumbl:rumbl /home/rumbl/app -R
+`cp rumbl/rel/rumbl/releases/0.0.1/rumbl.tar.gz /home/rumbl/app`
+
+`sudo chown rumbl:rumbl /home/rumbl/app -R`
 
 
-cd /home/rumbl/app
+`cd /home/rumbl/app`
 
-tar xfz /home/rumbl/app/rumbl.tar.gz
+`tar xfz /home/rumbl/app/rumbl.tar.gz`
 
-/home/rumbl/app/bin/rumbl console
-/home/rumbl/app/bin/rumbl start
-/home/rumbl/app/bin/rumbl ping
-/home/rumbl/app/bin/rumbl remote_console
-/home/rumbl/app/bin/rumbl ping
-/home/rumbl/app/bin/rumbl stop
-/home/rumbl/app/bin/rumbl ping
-/home/rumbl/app/bin/rumbl start
-/home/rumbl/app/bin/rumbl remote_console
-/home/rumbl/app/bin/rumbl ping
+`/home/rumbl/app/bin/rumbl start`
 
-nano config/prod.secret.exs
+`/home/rumbl/app/bin/rumbl ping`
+
+`/home/rumbl/app/bin/rumbl stop`
+
+`nano config/prod.secret.exs`
 
 ```
 config :rumbl, Rumbl.Repo,
@@ -144,15 +140,16 @@ config :rumbl, Rumbl.Repo,
   pool_size: 20
 ```
 
-npm install
+`npm install`
 
 
 # 5. Systemd setup
 
-ls /etc/systemd/system/
+`ls /etc/systemd/system/`
 
-sudo rm /etc/systemd/system/rumbl.service && sudo nano /etc/systemd/system/rumbl.service
+`sudo rm /etc/systemd/system/rumbl.service && sudo nano /etc/systemd/system/rumbl.service`
 
+```
 [Unit]
 Description=rumbl service
 
@@ -169,37 +166,28 @@ UserGroup=rumbl
 
 [Install]
 WantedBy=multi-user.target
+```
 
+`sudo service nginx restart`
 
-sudo service nginx restart
+`sudo systemctl daemon-reload`
 
-sudo systemctl daemon-reload
+`sudo systemctl enable rumbl`
 
-sudo systemctl enable rumbl
+`sudo systemctl start rumbl`
 
-sudo systemctl start rumbl
+`sudo systemctl start rumbl.service`
 
-sudo systemctl start rumbl.service
+`sudo systemctl status rumbl -l`
 
-sudo systemctl status rumbl -l
+`sudo systemctl daemon-reload`
 
-sudo systemctl daemon-reload
+`sudo systemctl restart rumbl`
 
-sudo systemctl restart rumbl
+`sudo journalctl -u rumbl`
 
-sudo journalctl -u rumbl
+`namei -oml /home/rumbl/app`
 
-namei -oml /home/rumbl/app
-namei -oml /home/rumbl/app/apps/rumbl/rel/rumbl/bin/rumbl
+`namei -oml /home/rumbl/app/apps/rumbl/rel/rumbl/bin/rumbl`
 
-sudo chown rumbl:rumbl /home/rumbl -R
-
-sudo chcon -R -t httpd_sys_content_t /home/rumbl/app
-## Or some apps might need httpd_sys_rw_content_t ##
-sudo chcon -R -t httpd_sys_rw_content_t /home/rumbl/app
-
-namei -oml /home/rumbl/app
-
-ps -e | grep beam
-kill -9 <beam-pid(s)>
-
+`sudo chown rumbl:rumbl /home/rumbl -R`
