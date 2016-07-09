@@ -109,15 +109,16 @@ tar xfz /home/rumbl/app/rumbl.tar.gz
 /home/rumbl/app/bin/rumbl remote_console
 /home/rumbl/app/bin/rumbl ping
 
-
 nano config/prod.secret.exs
 
+```
 config :rumbl, Rumbl.Repo,
   adapter: Ecto.Adapters.Postgres,
   username: "rumbl",
   password: "rumbl",
   database: "rumbl_prod",
   pool_size: 20
+```
 
 npm install
 
