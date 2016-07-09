@@ -40,14 +40,22 @@
 `sudo apt-get install -y build-essential`
 
 # 2. Postgres setup
-sudo apt-get install postgresql postgresql-client postgresql-doc
-sudo su - postgres
-createuser -dRSP rumbl --pwprompt
-createdb -O rumbl rumbl
-psql
-\list
-\q
-exit
+
+`sudo apt-get install postgresql postgresql-client postgresql-doc`
+
+`sudo su - postgres`
+
+`createuser -dRSP rumbl --pwprompt`
+
+`createdb -O rumbl rumbl`
+
+`psql`
+
+`\list`
+
+`\q`
+
+`exit`
 
 # 3. 
 sudo rm /etc/nginx/sites-available/rumbl && sudo rm /etc/nginx/sites-enabled/rumbl && sudo nano /etc/nginx/sites-available/rumbl
