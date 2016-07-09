@@ -180,14 +180,4 @@ WantedBy=multi-user.target
 
 `sudo systemctl status rumbl -l`
 
-`sudo systemctl daemon-reload`
-
-`sudo systemctl restart rumbl`
-
 `sudo journalctl -u rumbl`
-
-`namei -oml /home/rumbl/app`
-
-`namei -oml /home/rumbl/app/apps/rumbl/rel/rumbl/bin/rumbl`
-
-`sudo chown rumbl:rumbl /home/rumbl -R`
