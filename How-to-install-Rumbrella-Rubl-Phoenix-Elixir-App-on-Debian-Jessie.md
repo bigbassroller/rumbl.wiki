@@ -1,27 +1,43 @@
 # 1. Install packages
-apt-get update
+`apt-get update`
 
-apt-get install sudo
+`apt-get install sudo`
 
-sudo apt-get update
+`sudo apt-get update`
 
-sudo apt-get install nginx
+`sudo apt-get install nginx`
 
-wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb && dpkg -i erlang-solutions_1.0_all.deb
-sudo apt-get update
-sudo apt-get install esl-erlang
-sudo apt-get install elixir
-mix local.hex
-wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb && sudo dpkg -i erlang-solutions_1.0_all.deb
-sudo apt-get update
-sudo apt-get install esl-erlang
-rm erlang-solutions_1.0_all.deb
-mix archive.install https://github.com/phoenixframework/archives/raw/master/phoenix_new.ez
-curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
-sudo apt-get install ${NODEPKG}
-sudo apt-get install inotify-tools
-sudo apt-get install -y nodejs
-sudo apt-get install -y build-essential
+`wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb && dpkg -i erlang-solutions_1.0_all.deb`
+
+`sudo apt-get update`
+
+`sudo apt-get install esl-erlang`
+
+`sudo apt-get install elixir`
+
+`mix local.hex`
+
+`wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb && sudo dpkg -i erlang-`
+
+`solutions_1.0_all.deb`
+
+`sudo apt-get update`
+
+`sudo apt-get install esl-erlang`
+
+`rm erlang-solutions_1.0_all.deb`
+
+`mix archive.install https://github.com/phoenixframework/archives/raw/master/phoenix_new.ez`
+
+`curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -`
+
+`sudo apt-get install ${NODEPKG}`
+
+`sudo apt-get install inotify-tools`
+
+`sudo apt-get install -y nodejs`
+
+`sudo apt-get install -y build-essential`
 
 # 2. Postgres setup
 sudo apt-get install postgresql postgresql-client postgresql-doc
